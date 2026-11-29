@@ -1,0 +1,122 @@
+app:
+  services:
+    profile: ${PROFILE_SERVICE_URL:http://profile-service:8085}
+    notification: ${NOTIFICATION_SERVICE_URL:http://notification-service:8086}
+  defaults:
+    avatars:
+      - ${DEFAULT_AVATAR_1}
+      - ${DEFAULT_AVATAR_2}
+      - ${DEFAULT_AVATAR_3}
+      - ${DEFAULT_AVATAR_4}
+      - ${DEFAULT_AVATAR_5}
+    backgrounds:
+      - ${DEFAULT_BG_1}
+      - ${DEFAULT_BG_2}
+      - ${DEFAULT_BG_3}
+      - ${DEFAULT_BG_4}
+      - ${DEFAULT_BG_5}
+  resend:
+    key: ${RESEND_API_KEY}
+    form: ${RESEND_FROM}
+  Cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME}
+    apikey: ${CLOUDINARY_API_KEY}
+    secret: ${CLOUDINARY_API_SECRET}
+
+server:
+  servlet:
+    context-path: /api/v1/post
+    session:
+      timeout: 30m
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: post_service
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  mail:
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    from: ${MAIL_FROM}
+    host: smtp.gmail.com
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  datasource:
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL_ENABLED:false}
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT:5671}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VHOST}
+    ssl:
+      enabled: ${RABBITMQ_SSL_ENABLED:true}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /docs
+    enabled: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+    display-request-duration: true
+    persist-authorization: true
+    disable-swagger-default-url: true
+    doc-expansion: none
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  packages-to-scan: com.fsocial
+
+google:
+  client-id: ${GOOGLE_CLIENT_ID}
+  app-name: ${APP_NAME}
+
+jwt:
+  signerKey: ${JWT_SIGNER_KEY}
+  duration: 60
+  expired-time: 7
+
+firebase:
+  config-path: ${FIREBASE_CONFIG_PATH:firebase/firebase-service-account.json}
+
+otp:
+  expiration:
+    send: 5
+    verify: 600
+
+logging:
+  level:
+    root: WARN
+    com.fsocial: INFO
