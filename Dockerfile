@@ -16,5 +16,5 @@ FROM amazoncorretto:21.0.4
 
 
 WORKDIR /app
-COPY --from=build /app/target/*.jar postservice.jar
-ENTRYPOINT ["java", "-jar", "postservice.jar"]
+COPY --from=build /app/target/*.jar flowzone.jar
+ENTRYPOINT ["java", "-jar", "flowzone.jar"]

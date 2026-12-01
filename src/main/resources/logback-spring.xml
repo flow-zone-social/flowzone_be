@@ -5,7 +5,7 @@
     <conversionRule conversionWord="wEx" converterClass="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter" />
 
     <property name="LOG_PATH" value="logs"/>
-    <property name="LOG_FILE_NAME" value="postservice"/>
+    <property name="LOG_FILE_NAME" value="flowzone"/>
     
     <property name="CONSOLE_LOG_PATTERN"
               value="%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"/>
@@ -65,7 +65,7 @@
         <discardingThreshold>0</discardingThreshold>
     </appender>
 
-    <logger name="com.fsocial" level="DEBUG" additivity="false">
+    <logger name="com.flowzone" level="DEBUG" additivity="false">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="ASYNC_FILE"/>
         <appender-ref ref="ASYNC_ERROR_FILE"/>
