@@ -60,7 +60,7 @@ Swagger UI: `http://localhost:8080/api/v1/docs` (profile dev). Context path khá
 
 Project target Java 21. Chạy Maven bằng JDK mới hơn (vd 27) vẫn build được, nhưng Mockito/Byte Buddy không mock được interface như `EntityManager` → `MediaBeanWiringTest` lỗi; dùng JDK 21 cho `JAVA_HOME` khi chạy test.
 
-**Lưu ý về test:** các test `@SpringBootTest` (`FlowzoneApplicationTests`, `MigrationSanityTest`) kết nối tới Postgres/Redis/RabbitMQ **thật** lấy từ `.env` — không có Testcontainers. Chúng dùng `@Transactional` để rollback. Các test thuần (`feed/internal/*`, `MediaBeanWiringTest`) không cần hạ tầng — ưu tiên viết test kiểu này khi có thể.
+**Lưu ý về test:** các test `@SpringBootTest` (`FlowzoneApplicationTests`, `MigrationSanityTest`) kết nối tới Postgres/Redis/RabbitMQ **thật** lấy từ `.env` — không có Testcontainers. Chúng dùng `@Transactional` để rollback. Các test thuần (`feed/internal/*`, `MediaBeanWiringTest`) và test slice `@WebMvcTest` (`RbacEndpointSecurityTest`: nạp `AppConfig` thật, tự ký token HS256) không cần hạ tầng — ưu tiên viết test kiểu này khi có thể.
 
 ## Cấu hình & môi trường
 
@@ -136,7 +136,7 @@ com.flowzone/
 
 - OAuth2 Resource Server với JWT do chính module `auth` phát hành (`JwtServiceImpl`, HMAC bằng `JWT_SIGNER_KEY`). User hiện tại: `@AuthenticationPrincipal Jwt jwt` → `jwt.getSubject()` là userId. Role lấy từ claim `scope`, được thêm tiền tố `ROLE_` → dùng `@PreAuthorize("hasRole('ADMIN')")`.
 - `shared/security/CustomJwtDecode` bọc `NimbusJwtDecoder`: verify chữ ký HS256 bằng bytes của `jwt.signerKey` (cùng cách `JwtServiceImpl` ký), bắt buộc có `exp` và chưa hết hạn. Nếu đổi thuật toán/cách ký trong `JwtServiceImpl` thì phải đổi decoder theo (test: `CustomJwtDecodeTest`). Logout chỉ vô hiệu refresh token; access token vẫn dùng được tới khi hết hạn.
-- Endpoint public khai báo trong `AppConfig.PUBLIC_ENDPOINTS` (có cả `/auth/**`, `/role/**`, `/permission/**`, `/internal/**`, `/ws/**`); còn lại đều yêu cầu Bearer token.
+- Endpoint public khai báo trong `AppConfig.PUBLIC_ENDPOINTS` (có cả `/auth/**`, `/internal/**`, `/ws/**`); còn lại đều yêu cầu Bearer token. `/role/**` và `/permission/**` chỉ dành cho ADMIN (`@PreAuthorize` trên mọi method; test: `RbacEndpointSecurityTest`) — role/permission ban đầu được tạo bằng profile `role-seed`, không qua API.
 - WebSocket STOMP ở `/ws`: handshake là public, xác thực thực sự diễn ra ở frame CONNECT qua `StompAuthChannelInterceptor`. Broker đơn giản `/topic`, `/queue`; prefix app `/app`, user `/user`. Dùng cho `chat` (`/user/queue/messages`, `/queue/errors`, trạng thái online) và `ai` (chat với trợ lý).
 
 ### Bất đồng bộ (RabbitMQ)

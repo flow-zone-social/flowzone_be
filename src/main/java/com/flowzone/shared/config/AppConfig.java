@@ -49,7 +49,7 @@ public class AppConfig {
             // Check health
             "/check",
             // Auth
-            "/auth/**", "/role/**", "/permission/**",
+            "/auth/**",
             // Internal service-to-service
             "/internal/**",
             // Swagger UI & API docs
