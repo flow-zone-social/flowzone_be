@@ -1,0 +1,21 @@
+package com.flowzone.comment.internal.dto;
+
+import com.flowzone.post.api.ContentDTO;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CommentDTO {
+    String id;
+    String postId;
+    String userId;
+    ContentDTO content;
+    int countLikes;
+    int countReplyComment;
+    boolean reply;
+}

@@ -1,0 +1,13 @@
+package com.flowzone.auth.internal.dto;
+
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@AllArgsConstructor
+@NoArgsConstructor(force = true)
+@Builder
+@Data
+public class IntrospectResponse {
+    boolean valid;
+}

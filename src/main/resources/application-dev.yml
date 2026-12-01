@@ -107,7 +107,7 @@ springdoc:
     doc-expansion: none
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
-  packages-to-scan: com.fsocial
+  packages-to-scan: com.flowzone
 jwt:
   signerKey: ${JWT_SIGNER_KEY}
   duration: 3
@@ -124,7 +124,7 @@ otp:
 logging:
   level:
     root: INFO
-    com.fsocial: DEBUG
+    com.flowzone: DEBUG
     org.springframework.security: INFO
     org.hibernate.SQL: INFO
 #  {

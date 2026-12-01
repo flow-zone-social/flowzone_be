@@ -97,7 +97,7 @@ springdoc:
     doc-expansion: none
   default-consumes-media-type: application/json
   default-produces-media-type: application/json
-  packages-to-scan: com.fsocial
+  packages-to-scan: com.flowzone
 
 google:
   client-id: ${GOOGLE_CLIENT_ID}
@@ -119,4 +119,4 @@ otp:
 logging:
   level:
     root: WARN
-    com.fsocial: INFO
+    com.flowzone: INFO
